@@ -10,11 +10,13 @@ import { cn } from '@/lib/utils';
 type ThemeToggleProps = {
    variant?: 'desktop' | 'mobile' | 'mobile-icon';
    colorScheme?: 'light' | 'dark';
+   className?: string;
 };
 
 export function ThemeToggle({
    variant = 'desktop',
    colorScheme = 'dark',
+   className,
 }: ThemeToggleProps) {
    const { setTheme, theme, resolvedTheme } = useTheme();
 
@@ -53,9 +55,10 @@ export function ThemeToggle({
                'inline-flex items-center justify-center rounded-full',
                colorScheme === 'light'
                   ? 'bg-slate-900/10 text-slate-900 dark:bg-white/20 dark:text-foreground hover:bg-slate-900/20 dark:hover:bg-white/30'
-                  : 'bg-black/20 text-white hover:bg-black/40'
+                  : 'bg-black/20 text-white hover:bg-black/40',
+               className
             )}
-            aria-label="تغییر تم"
+            aria-label="Toggle theme"
          >
             <div
                className="relative flex h-5 w-5 items-center justify-center"
@@ -101,8 +104,8 @@ export function ThemeToggle({
          <Button
             type="button"
             onClick={toggleTheme}
-            className="w-full rounded-[8px] bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 flex-row-reverse gap-2"
-            aria-label="تغییر تم"
+            className="w-full rounded-[8px] bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 gap-2"
+            aria-label="Toggle theme"
          >
             <div className="relative h-4 w-4" suppressHydrationWarning>
                <AnimatePresence initial={false}>
@@ -142,7 +145,7 @@ export function ThemeToggle({
                exit={{ opacity: 0 }}
                transition={{ duration: 0.2 }}
             >
-               {isDark ? 'تاریک' : 'روشن'}
+               {isDark ? 'Dark' : 'Light'}
             </motion.span>
          </Button>
       );
@@ -154,10 +157,10 @@ export function ThemeToggle({
          type="button"
          onClick={toggleTheme}
          className={cn(
-            'hidden rounded-[8px] px-4 py-2 text-sm font-semibold shadow-md backdrop-blur-sm lg:inline-flex flex-row-reverse gap-2',
-            colorScheme === 'light'
-               ? 'bg-slate-900/10 text-slate-900 dark:bg-white/10 dark:text-foreground hover:bg-slate-900/20 dark:hover:bg-white/20'
-               : 'bg-white/10 text-white hover:bg-white/20'
+            'rounded-[8px] px-4 py-2 text-sm font-semibold shadow-md backdrop-blur-sm gap-2',
+            'bg-slate-900/10 text-slate-900 hover:bg-slate-900/20',
+            'dark:bg-white/10 dark:text-foreground dark:hover:bg-white/20',
+            className
          )}
          aria-label="تغییر تم"
       >
@@ -197,7 +200,7 @@ export function ThemeToggle({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
          >
-            {isDark ? 'تاریک' : 'روشن'}
+            {isDark ? 'Dark' : 'Light'}
          </motion.span>
       </Button>
    );
